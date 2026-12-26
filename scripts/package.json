@@ -1,1 +1,10 @@
+{
+  "name": "remotejowi-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^0.1.1",
+    "firebase-admin": "^13.0.1"
+  }
+}
 
