@@ -1,4 +1,3 @@
-
 name: Build & Deploy Remotejowi to Firebase Hosting
 
 on:
@@ -6,11 +5,11 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'public/sitemap.xml' # Prevents double-deploys when the scraper updates sitemap.xml
-  workflow_dispatch:       # Adds a manual "Run workflow" button in GitHub Actions
+      - 'public/sitemap.xml'
+  workflow_dispatch:
 
 jobs:
-  build_and_deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install dependencies
         run: npm install
@@ -36,7 +34,7 @@ jobs:
           VITE_DEV_BYPASS_PIN: ${{ secrets.VITE_DEV_BYPASS_PIN }}
         run: npm run build
 
-      - name: Deploy to Firebase Hosting (Live)
+      - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
