@@ -1,4 +1,3 @@
-
 name: Build & Deploy Remotejowi to Firebase Hosting
 
 on:
@@ -36,9 +35,9 @@ jobs:
         run: npm run build
 
       - name: Deploy to Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          channelId: live
-          projectId: remotejowi
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/firebase-key.json
+        run: |
+          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/firebase-key.json
+          npx firebase-tools@latest deploy --only hosting --project remotejowi --non-interactive
+          rm -f /tmp/firebase-key.json
