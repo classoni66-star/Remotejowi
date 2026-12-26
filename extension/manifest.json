@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Remotejowi Autofill",
+  "version": "1.0.0",
+  "description": "Autofill Greenhouse, Lever, and Ashby application forms with your Remotejowi profile.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://boards.greenhouse.io/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.ashbyhq.com/*"
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Remotejowi Autofill" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
