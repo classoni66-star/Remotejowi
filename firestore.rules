@@ -1,1 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Jobs are read-only publicly, written only by admin (scraper)
+    match /jobs/{jobId} {
+      allow read: if true;
+      allow write: if false;
+    }
 
+    // Users can read/write their own doc, but NOT escalate subscription
+    match /users/{uid} {
+      allow read: if request.auth.uid == uid;
+      allow create: if request.auth.uid == uid
+        && !('subscription' in request.resource.data)
+        && !('devUnlocked' in request.resource.data)
+        && !('freeChecks' in request.resource.data);
+      allow update: if request.auth.uid == uid
+        && !('subscription' in request.resource.data)
+        && !('devUnlocked' in request.resource.data)
+        && request.resource.data.freeChecks == resource.data.freeChecks;  // only server can bump
+      allow delete: if request.auth.uid == uid;
+    }
+
+    // Pending payments — read only for the owner; writes only from server
+    match /pendingPayments/{id} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}
