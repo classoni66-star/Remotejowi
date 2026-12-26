@@ -166,3 +166,8 @@ Return ONLY valid JSON:
   return JSON.parse(response.text);
 });
 
+const pesapal = require('./pesapal');
+exports.createPesapalOrder = pesapal.createPesapalOrder;
+exports.verifyPesapalPayment = pesapal.verifyPesapalPayment;
+exports.pesapalIpnWebhook = pesapal.pesapalIpnWebhook;
+});
